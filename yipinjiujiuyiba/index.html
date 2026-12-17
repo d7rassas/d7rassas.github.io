@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一品九九一_一品九九一品牌官网_一品九九一生活方式探索</title>
+<meta name="description" content="一品九九一品牌官方网站，聚焦东方雅致生活方式。了解一品九九一的品牌故事、产品系列、空间体验与社区活动，与我们共赴一场自在从容的生活。">
+<meta name="keywords" content="一品九九一,一品九九一品牌,东方生活方式">
+<meta name="theme-color" content="#1f4d43">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4d43;
+  --brand-2:#2f6f60;
+  --brand-3:#7fb3a2;
+  --accent:#c9a227;
+  --ink:#16211e;
+  --ink-2:#3d4c47;
+  --muted:#6b7b75;
+  --line:#dfe8e4;
+  --bg:#f6faf8;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(22,42,36,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2.2rem, var(--maxw));margin-inline:auto}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;border:1px solid transparent;
+  background:var(--brand);color:#fff;font-weight:600;font-size:.95rem;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.btn:hover{background:var(--brand-2);color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(31,77,67,.25)}
+.btn.ghost{background:transparent;border-color:var(--brand);color:var(--brand)}
+.btn.ghost:hover{background:var(--brand);color:#fff}
+.btn.small{padding:.42rem 1rem;font-size:.85rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,250,248,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.22rem;letter-spacing:.04em;color:var(--brand)}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;font-size:.86rem;font-weight:800;
+}
+.menu{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0}
+.menu a{padding:.45rem .8rem;border-radius:999px;font-size:.94rem;color:var(--ink-2);font-weight:600}
+.menu a:hover{background:#e7f2ee;color:var(--brand)}
+.menu a.active{background:var(--brand);color:#fff}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink-2);margin:4px 0;transition:.25s}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:4.5rem 0 4rem;background:linear-gradient(160deg,#eef7f3,#f6faf8 60%)}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-6vw;width:34vw;height:34vw;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(127,179,162,.35),rgba(127,179,162,0) 70%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;letter-spacing:.16em;color:var(--brand-2);background:#e3f0eb;padding:.3rem .9rem;border-radius:999px}
+h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.25;margin:1rem 0;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--brand-2);position:relative}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.28em;background:rgba(201,162,39,.25);z-index:-1;border-radius:4px}
+.lead{font-size:1.05rem;color:var(--ink-2);max-width:34em}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.hero-figure{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-figure img{aspect-ratio:4/3.2;object-fit:cover;transition:transform .6s ease}
+.hero-figure:hover img{transform:scale(1.04)}
+.hero-badge{
+  position:absolute;bottom:1rem;left:1rem;right:1rem;background:rgba(255,255,255,.92);
+  border-radius:14px;padding:.8rem 1rem;font-size:.86rem;color:var(--ink-2);backdrop-filter:blur(6px);
+}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.2rem}
+.hero-stats b{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2}
+.hero-stats span{font-size:.85rem;color:var(--muted)}
+
+/* sections */
+section{padding:4.5rem 0}
+.sec-head{max-width:44em;margin-bottom:2.6rem}
+.sec-head .kicker{font-size:.8rem;letter-spacing:.2em;font-weight:700;color:var(--brand-3)}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin:.4rem 0 .8rem;line-height:1.35}
+h3{font-size:1.12rem;margin:0 0 .5rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-grid figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.about-grid img{aspect-ratio:5/4;object-fit:cover}
+.about-text p{color:var(--ink-2)}
+.quote{
+  border-left:4px solid var(--accent);padding:.6rem 0 .6rem 1.1rem;margin:1.6rem 0;
+  color:var(--brand);font-weight:600;font-size:1.02rem;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;justify-content:space-between;margin-bottom:1.8rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;cursor:pointer;font-weight:600;transition:.2s;
+}
+.tag:hover{border-color:var(--brand-3);color:var(--brand)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .4rem .3rem 1rem}
+.search-box input{border:none;outline:none;background:transparent;font-size:.92rem;width:12rem;color:var(--ink)}
+.search-box input::placeholder{color:#9aa8a3}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+.card figure{margin:0;overflow:hidden}
+.card img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.card:hover img{transform:scale(1.06)}
+.card-body{padding:1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body p{margin:0;color:var(--ink-2);font-size:.94rem}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.6rem;font-size:.84rem;color:var(--muted)}
+.chip{background:#eef5f2;color:var(--brand-2);font-size:.76rem;font-weight:700;padding:.15rem .6rem;border-radius:999px}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.25rem .7rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;transition:.2s;
+}
+.like-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.like-btn.liked{background:#fdf3d8;border-color:var(--accent);color:#8a6d09}
+.empty-msg{color:var(--muted);font-size:.95rem;padding:1rem 0;display:none}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+.timeline li{display:grid;grid-template-columns:96px 1fr;gap:1.2rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;transition:.25s}
+.timeline li:hover{border-color:var(--brand-3);box-shadow:var(--shadow)}
+.timeline .yr{font-weight:800;color:var(--brand);font-size:1.02rem}
+.timeline p{margin:.2rem 0 0;color:var(--ink-2);font-size:.95rem}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:52em}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s}
+.faq-item.open{border-color:var(--brand-3);box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:1rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .plus{color:var(--brand-3);font-weight:800;transition:transform .3s ease;flex-shrink:0}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.1rem}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.95rem}
+
+/* quote/cta band */
+.band{background:linear-gradient(135deg,var(--brand),#12362f);color:#e8f4ef;border-radius:24px;padding:2.8rem 2.2rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
+.band h2{color:#fff;margin-top:0}
+.band p{color:#c6e0d6;margin:0}
+.band .btn{background:var(--accent);color:#1c1503}
+.band .btn:hover{background:#e0b93c;color:#1c1503}
+
+/* footer */
+footer.site{background:#eaf3ef;border-top:1px solid var(--line);padding:3rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem}
+.foot-grid h4{font-size:.95rem;margin:0 0 .8rem;color:var(--brand)}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem}
+.foot-grid a{color:var(--ink-2)}
+.foot-grid a:hover{color:var(--brand)}
+.foot-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;color:var(--muted)}
+
+/* toast + top */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--brand);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  transition:.3s ease;z-index:200;box-shadow:0 12px 28px rgba(31,77,67,.35);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:150;
+}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{background:var(--brand);color:#fff}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .about-grid{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .menu{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1.1rem 1rem;gap:.2rem;
+    max-height:0;overflow:hidden;transition:max-height .32s ease;box-shadow:var(--shadow);
+  }
+  .menu.open{max-height:420px}
+  .menu a{display:block;padding:.7rem .8rem}
+  .nav-actions .btn{display:none}
+  section{padding:3.2rem 0}
+  .timeline li{grid-template-columns:1fr;gap:.4rem}
+  .hero-stats{gap:1.4rem}
+  .search-box input{width:9rem}
+}
+@media (max-width:480px){
+  .foot-grid{grid-template-columns:1fr}
+  .band{padding:2rem 1.3rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top-anchor" aria-label="一品九九一 首页">
+      <span class="mark">九九</span>一品九九一
+    </a>
+    <nav aria-label="主导航">
+      <ul class="menu" id="menu">
+        <li><a href="#about" class="active">品牌故事</a></li>
+        <li><a href="#series">产品系列</a></li>
+        <li><a href="#space">空间体验</a></li>
+        <li><a href="#community">社区活动</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn small ghost" href="#series">浏览系列</a>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top-anchor">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">东方雅致生活方式</span>
+        <h1>一品九九一，把<em>从容日常</em>酿成一味悠长</h1>
+        <p class="lead">一品九九一，源于对东方生活节律的凝视与重建。我们相信，好的生活不必喧哗：一盏温茶、一张合手的器物、一段不被打断的午后，就足以安放一天的疲惫。从器物到空间，从课程到社区，一品九九一陪伴你把日子过成有回甘的样子。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#series">探索一品九九一系列</a>
+          <a class="btn ghost" href="#about">了解品牌故事</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12 年</b><span>专注器物与空间</span></div>
+          <div><b>38 城</b><span>线下体验空间</span></div>
+          <div><b>26 万+</b><span>会员同行者</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?auto=format&fit=crop&w=1000&q=70" alt="一品九九一的茶席空间，木质长桌上摆放白瓷茶盏与绿植，晨光斜照" width="1000" height="800" loading="eager">
+        <figcaption class="hero-badge">一品九九一·晨光茶席 — 器物与光线共同构成的日常仪式</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">BRAND STORY</span>
+        <h2>一品九九一：从一件合手的器物开始</h2>
+        <p>一品九九一并非一个追逐潮流的品牌，它更像一位耐心的手艺人，用十二年的时间，把关于“器物与生活”的理解，一点点做进产品与空间里。</p>
+      </div>
+      <div class="about-grid">
+        <figure class="reveal">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=70" alt="一品九九一工坊内，陶艺师正在为未上釉的茶杯修坯，桌面铺着粗布" width="900" height="720" loading="lazy">
+        </figure>
+        <div class="about-text reveal">
+          <h3>以“九九归一”为念</h3>
+          <p>“九九一”取自九九归一的东方哲思：走遍千山，终归一念。我们在长长的选择链条里做减法——把原材料、窑温、釉色、手感反复推敲，直到器物握在手中时不再需要解释。一品九九一的每一件作品，都希望在使用中自然地被记住。</p>
+          <p>品牌起步于一座南方小城的旧窑厂。最初只是十几只试烧的茶杯，摆在路边的小木桌上，被路过的茶客带走。后来，越来越多的人问：有没有更适合自己手型的一只杯子？有没有能让一整面墙安静下来的收纳？这些问题，成了我们持续设计的起点。</p>
+          <p>今天，一品九九一已形成器物、茶饮、香氛、织物四大产品线，并在全国多个城市开设体验空间。我们坚持小批量生产，保留手工留下的细微差异——那一点不完美，正是独一无二的证据。</p>
+          <blockquote class="quote">“好器物不会抢走生活的主角，它只是让主角更从容。”——一品九九一设计团队</blockquote>
+          <p>无论你追求的是餐桌的秩序感，还是书房里的一处静地，一品九九一都愿意以更温和的方式，参与你的日常。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERIES -->
+  <section id="series">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">COLLECTIONS</span>
+        <h2>一品九九一产品系列：让选择变得笃定</h2>
+        <p>按使用场景划分的四个系列，覆盖饮、食、纳、居。点击标签筛选，或输入关键词搜索你想要的器物。</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <div class="tags" id="tags" role="tablist" aria-label="产品系列筛选">
+          <button class="tag active" data-filter="all">全部</button>
+          <button class="tag" data-filter="tea">茶器</button>
+          <button class="tag" data-filter="table">餐桌</button>
+          <button class="tag" data-filter="storage">收纳</button>
+          <button class="tag" data-filter="home">居家</button>
+        </div>
+        <div class="search-box">
+          <label for="q" class="visually-hidden" style="position:absolute;left:-9999px">搜索产品</label>
+          <input id="q" type="search" placeholder="搜索系列或单品…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="cards" id="cards">
+        <article class="card reveal" data-cat="tea" data-key="茶器 白瓷 盖碗 手作">
+          <figure><img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=800&q=70" alt="一品九九一白瓷素面盖碗，碗壁均匀透光，置于竹制茶盘上" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">茶器</span>
+            <h3>素面白瓷盖碗</h3>
+            <p>薄胎高白泥，1280 度还原焰烧成。碗沿外翻弧度经过七次手模调整，注水不烫手，出汤如注。适合绿茶与生普。</p>
+            <div class="card-meta">
+              <span>¥ 328 起</span>
+              <button class="like-btn" data-like="0" aria-label="喜欢素面白瓷盖碗">♡ <b>0</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="tea" data-key="茶器 紫砂 壶 手拉壶">
+          <figure><img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=70" alt="一品九九一紫砂圆腹茶壶，壶钮以指压成微凹，壶身有自然收缩纹" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">茶器</span>
+            <h3>圆腹手拉壶</h3>
+            <p>原矿紫泥小批量配制，壶腹饱满，聚香稳水。壶嘴内壁打磨至无砂感，断水利落。一壶配四杯，已成日常茶席的定式。</p>
+            <div class="card-meta">
+              <span>¥ 890 起</span>
+              <button class="like-btn" data-like="0" aria-label="喜欢圆腹手拉壶">♡ <b>0</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="table" data-key="餐桌 餐盘 日用 瓷器">
+          <figure><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=70" alt="一品九九一素釉餐盘，白色盘面上放有切好的水果，餐桌铺亚麻布" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">餐桌</span>
+            <h3>素釉深盘</h3>
+            <p>直径 24 厘米，盘底留有手工修坯的细纹。素釉不夺食材颜色，盛面、盛汤、盛水果都恰当。可进洗碗机。</p>
+            <div class="card-meta">
+              <span>¥ 168 起</span>
+              <button class="like-btn" data-like="0" aria-label="喜欢素釉深盘">♡ <b>0</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="table" data-key="餐桌 木 砧板 收纳">
+          <figure><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=70" alt="一品九九一黑胡桃木砧板，边角打磨圆润，立在厨房台面上" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">餐桌</span>
+            <h3>胡桃木砧板</h3>
+            <p>整板裁切，仅在上表面薄涂可食用木蜡。边缘留有一道握槽，切完直接端上桌。使用久了，木色会越来越温润。</p>
+            <div class="card-meta">
+              <span>¥ 258 起</span>
+              <button class="like-btn" data-like="0" aria-label="喜欢胡桃木砧板">♡ <b>0</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="storage" data-key="收纳 桌面 藤编 盒">
+          <figure><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=70" alt="一品九九一藤编收纳盒，盒身带有编织纹理，放在书桌一角" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">收纳</span>
+            <h3>藤编桌面收纳盒</h3>
+            <p>手工藤编，收口处用同色布绷边。可容纳茶包、文具与充电线。盒盖略松，单手取放不费力。</p>
+            <div class="card-meta">
+              <span>¥ 138 起</span>
+              <button class="like-btn" data-like="0" aria-label="喜欢藤编桌面收纳盒">♡ <b>0</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="home" data-key="居家 香氛 蜡烛 木质">
+          <figure><img src="https://images.unsplash.com/photo-1602874801006-e26c4c5c4d2a?auto=format&fit=crop&w=800&q=70" alt="一品九九一雪松香氛蜡烛，玻璃杯身，点燃后火焰稳定" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">居家</span>
+            <h3>雪松安静香氛蜡烛</h3>
+            <p>大豆蜡基底，前调柑橘、中调雪松与鸢尾、后调淡淡苔藓。燃烧时长约 45 小时，蜡烛烧尽后杯身可作笔筒。</p>
+            <div class="card-meta">
+              <span>¥ 218 起</span>
+              <button class="like-btn" data-like="0" aria-label="喜欢雪松安静香氛蜡烛">♡ <b>0</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-msg" id="emptyMsg">没有找到匹配的一品九九一系列，试试更换关键词，或选择“全部”。</p>
+    </div>
+  </section>
+
+  <!-- SPACE -->
+  <section id="space" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">SPACES</span>
+        <h2>一品九九一空间体验：走进来，时间就慢下来</h2>
+        <p>线下体验空间是一品九九一理念的完整表达。木、石、光、水，四个元素在空间里彼此让步，让器物成为被注视的对象。</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <figure><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="一品九九一城市体验店，长排木质层架上陈列着各色茶器与织物" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">城市旗舰店</span>
+            <h3>器物与光的陈列</h3>
+            <p>每层陈列都按光线角度设计，下午三点后，斜阳会依次穿过茶杯的壁厚。店员不催促，你可以把所有喜欢的杯子都拿在手上比一比。</p>
+            <div class="card-meta"><span>全国 38 城</span><span>预约可体验</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <figure><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" alt="一品九九一共享茶室，木质长桌旁有落地窗，窗外是城市街道" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">共享茶室</span>
+            <h3>一小时的安静时间</h3>
+            <p>预约制茶室，每小时只接待一组客人。桌面预置整套茶器，热水与茶点随到随取。适合独自阅读，也适合两三人低声交谈。</p>
+            <div class="card-meta"><span>按小时预约</span><span>含茶点一份</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <figure><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=70" alt="一品九九一 workshop 空间，桌上摆放未完成陶坯与工具，墙面挂着成品" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="chip">手作工坊</span>
+            <h3>亲手做一只自己的杯子</h3>
+            <p>四小时陶艺体验课，从揉泥、拉坯到修坯，全程有老师一对一指导。烧成后约三周可取，也可选择邮寄到府。</p>
+            <div class="card-meta"><span>预约制课程</span><span>材料全含</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">COMMUNITY</span>
+        <h2>一品九九一社区活动：一群认真过日子的人</h2>
+        <p>我们相信，生活方式是被共同养成而非被教导出来的。一品九九一每月举办主题茶会、器物分享与城市慢行，让同城的人有机会真正坐下来聊聊。</p>
+      </div>
+      <ul class="timeline">
+        <li class="reveal"><span class="yr">每月首周</span><div><h3>清晨茶会</h3><p>周六早晨八点，在一品九九一的庭院里，用同一款茶、同一批杯子，喝一泡安静的早茶。限额二十人，报名后收到手写邀请卡。</p></div></li>
+        <li class="reveal"><span class="yr">每季一次</span><div><h3>器物交换市集</h3><p>会员可以带着闲置的茶器与织物到场，交换、修补或寄售。现场设有金缮修复台，破损的器物也有重新被使用的机会。</p></div></li>
+        <li class="reveal"><span class="yr">春分与秋分</span><div><h3>城市慢行计划</h3><p>以步行丈量城市里的老茶行与旧巷，行程约五公里。沿途记录光线、气味与声音，回来后在空间内做一次分享。</p></div></li>
+        <li class="reveal"><span class="yr">年末</span><div><h3>年度器物展</h3><p>集中呈现一品九九一当年新作与匠人制作过程影像，并在现场开放小型试饮区。展览免费，需提前预约时段。</p></div></li>
+      </ul>
+
+      <div class="band reveal" style="margin-top:3rem">
+        <div>
+          <h2>订阅一品九九一月度信</h2>
+          <p>每月一封，聊聊新品背后的手作过程、当季茶单与线下活动时间表。不群发、不打扰，随时可退订。</p>
+        </div>
+        <div>
+          <button class="btn" id="copyLink">复制本页链接分享</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2>关于一品九九一的常见问题</h2>
+        <p>整理了一品九九一用户最常问到的几个问题，点击标题展开查看答案。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一品九九一的器物为什么每件都略有不同？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>一品九九一坚持小批量手工生产，从修坯到施釉均由匠人完成。手作过程会留下细微的收缩纹、釉面流动痕迹与手感差异，这些并非瑕疵，而是每件器物得以被辨认的特征。我们在出厂前逐件检查，确保使用功能完全达标。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收到茶器后需要怎么养护？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>白瓷与素釉器物首次使用前，可用温水加少量食用碱浸泡十分钟，再用清水冲净。紫砂壶建议专壶专用，长期泡养后壶身会呈现温润光泽。清洗后倒扣沥干即可，避免长时间浸泡在洗洁精水中。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一品九九一支持市集与团购定制吗？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>支持。我们为企业与机构提供礼盒定制服务，可选择器物组合、包装与烫印文字。单笔起订量为 50 套，定制周期约 25 至 35 个工作日。具体方案可通过页面下方联系方式与我们沟通。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">线下体验空间需要预约吗？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>城市旗舰店可直接前往，共享茶室与手作工坊需提前预约。建议在访问前通过官方渠道确认当日营业时段，节假日期间名额较紧张，可提前三到五天预约。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">器物在使用中出现问题怎么办？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>一品九九一为自营渠道购买的器物提供一年内非人为损坏的免费修补或更换服务。若为磕碰造成的缺损，也可寄回体验金缮修复，修复费用按破损程度评估。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">CONTACT</span>
+        <h2>与一品九九一取得联系</h2>
+        <p>无论是产品咨询、空间预约，还是合作洽谈，我们都期待听到你的想法。工作日 24 小时内回复。</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal"><div class="card-body"><h3>客服热线</h3><p>400-000-9910<br>周一至周日 9:00 — 21:00，节假日照常服务。</p></div></div>
+        <div class="card reveal"><div class="card-body"><h3>商务合作</h3><p>partner@yipin991.com<br>礼盒定制、空间联营与内容共创均可来函。</p></div></div>
+        <div class="card reveal"><div class="card-body"><h3>线下空间</h3><p>全国 38 座城市的体验店与茶室地址，可在官方渠道按城市查询，或致电客服获取最近门店。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top-anchor"><span class="mark">九九</span>一品九九一</a>
+        <p style="color:var(--ink-2);font-size:.9rem;margin-top:.8rem">一品九九一，专注东方生活方式器物与空间。以九九归一的从容，陪伴每一个认真生活的日常。</p>
+      </div>
+      <div>
+        <h4>产品系列</h4>
+        <ul>
+          <li><a href="#series">茶器系列</a></li>
+          <li><a href="#series">餐桌系列</a></li>
+          <li><a href="#series">收纳系列</a></li>
+          <li><a href="#series">居家系列</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>品牌内容</h4>
+        <ul>
+          <li><a href="#about">品牌故事</a></li>
+          <li><a href="#space">空间体验</a></li>
+          <li><a href="#community">社区活动</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关注我们</h4>
+        <ul>
+          <li><a href="#contact">客服与预约</a></li>
+          <li><a href="#contact">商务合作</a></li>
+          <li><a href="#community">月度信订阅</a></li>
+          <li><a href="#top-anchor">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 一品九九一 · 保留所有权利</span>
+      <span>一品九九一 · 东方雅致生活方式品牌</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "一品九九一",
+  "url": "https://www.yipin991.com/",
+  "description": "一品九九一，东方雅致生活方式品牌，覆盖茶器、餐桌、收纳与居家产品，并提供线下体验空间与社区活动。",
+  "slogan": "把从容日常酿成一味悠长",
+  "foundingDate": "2014",
+  "sameAs": ["https://www.yipin991.com/"]
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      document.querySelectorAll('.menu a').forEach(function(x){x.classList.remove('active')});
+      a.classList.add('active');
+    });
+  });
+
+  // 筛选 + 搜索
+  var tags=document.querySelectorAll('.tag');
+  var cards=document.querySelectorAll('#cards .card');
+  var qInput=document.getElementById('q');
+  var emptyMsg=document.getElementById('emptyMsg');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(qInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var key=(card.getAttribute('data-key')||'')+' '+card.textContent.toLowerCase();
+      var okCat=(currentFilter==='all'||cat===currentFilter);
+      var okKw=(kw===''||key.indexOf(kw)>-1);
+      var show=okCat&&okKw;
+      card.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    emptyMsg.style.display=shown?'none':'block';
+  }
+  tags.forEach(function(t){
+    t.addEventListener('click',function(){
+      tags.forEach(function(x){x.classList.remove('active')});
+      t.classList.add('active');
+      currentFilter=t.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  qInput.addEventListener('input',applyFilter);
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var n=parseInt(btn.getAttribute('data-like'),10)||0;
+      var liked=btn.classList.toggle('liked');
+      n=liked?n+1:n-1;
+      btn.setAttribute('data-like',n);
+      btn.innerHTML=(liked?'♥ ':'♡ ')+'<b>'+n+'</b>';
+    });
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // Toast
+  var toast=document.getElementById('toast'),timer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+
+  // 复制链接
+  var copyBtn=document.getElementById('copyLink');
+  copyBtn.addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('页面链接已复制，欢迎分享给朋友')},function(){showToast('复制失败，请手动复制地址栏链接')});
+    }else{
+      var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('页面链接已复制，欢迎分享给朋友')}catch(e){showToast('复制失败，请手动复制地址栏链接')}
+      document.body.removeChild(t);
+    }
+  });
+
+  // 回到顶部
+  var topBtn=document.getElementById('top');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  // 滚动显现
+  var revealEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+      });
+    },{threshold:.12});
+    revealEls.forEach(function(el){io.observe(el)});
+  }else{
+    revealEls.forEach(function(el){el.classList.add('in')});
+  }
+})();
+</script>
+</body>
+</html>
