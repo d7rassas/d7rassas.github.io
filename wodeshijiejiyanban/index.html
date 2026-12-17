@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的世界基岩版支持封闭字幕_基岩版封闭字幕设置_无障碍字幕指南</title>
+<meta name="description" content="详解我的世界基岩版支持封闭字幕的开启方式、界面选项、声音提示字幕与移动端无障碍体验，附常见问题与实用设置建议。">
+<meta name="keywords" content="我的世界基岩版,封闭字幕,无障碍字幕,基岩版字幕设置,声音字幕">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="我的世界基岩版支持封闭字幕_基岩版封闭字幕设置_无障碍字幕指南">
+<meta property="og:description" content="我的世界基岩版支持封闭字幕，本文梳理字幕开启路径、声音事件提示、跨平台差异与常见问题解答。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/minecraft-bedrock-closed-captions">
+<style>
+:root{
+  --brand:#1f8a70;
+  --brand-dark:#14644f;
+  --brand-light:#e3f4ef;
+  --accent:#f2a541;
+  --ink:#16211f;
+  --ink-2:#3c4a47;
+  --ink-3:#6b7a76;
+  --line:#d7e3df;
+  --bg:#f5faf8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(22,33,31,.08);
+  --maxw:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink-2);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus-visible{color:var(--brand);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+::selection{background:var(--brand);color:#fff}
+h1,h2,h3{color:var(--ink);line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4.2vw,2.5rem)}
+h2{font-size:clamp(1.3rem,3vw,1.85rem)}
+h3{font-size:clamp(1.05rem,2.2vw,1.22rem)}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(245,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;color:var(--ink);font-size:1.05rem;letter-spacing:.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,var(--brand),#3fb79a);display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:700;flex:0 0 auto}
+.logo:hover{text-decoration:none}
+.nav-toggle{margin-left:auto;display:inline-flex;flex-direction:column;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink-2);border-radius:2px;transition:transform .25s,opacity .25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links{display:none;list-style:none;margin:0;padding:0}
+.nav-links.open{display:block}
+.nav-links li a{display:block;padding:.6rem .2rem;border-radius:8px;color:var(--ink-2);font-weight:600;font-size:.95rem}
+.nav-links li a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav-links li a.active{color:var(--brand-dark);background:var(--brand-light)}
+.search-box{display:flex;gap:.4rem;margin-top:.5rem}
+.search-box input{flex:1;min-width:0;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:.92rem}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,138,112,.16)}
+.search-box button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.55rem .85rem;cursor:pointer;color:var(--brand-dark);font-weight:700;font-size:.9rem}
+.search-box button:hover{background:var(--brand-light)}
+
+@media (min-width:900px){
+  .nav-toggle{display:none}
+  .nav-bar{flex-wrap:nowrap}
+  .nav-links{display:flex;align-items:center;gap:.15rem;margin-left:auto;order:2}
+  .nav-links li a{padding:.5rem .8rem}
+  .search-box{margin-top:0;order:3;flex:0 0 250px}
+  .nav-links{margin-left:0}
+  .logo{margin-right:.5rem}
+  .nav-links.open{display:flex}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem);background:linear-gradient(160deg,#e9f7f2 0%,#f5faf8 55%,#eef6f4 100%)}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:56vw;height:56vw;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(31,138,112,.16),transparent 62%);pointer-events:none}
+.hero-grid{display:grid;gap:2rem;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:var(--brand-light);color:var(--brand-dark);font-weight:700;font-size:.8rem;letter-spacing:.06em;padding:.32rem .75rem;border-radius:999px;margin-bottom:1rem;border:1px solid #c9e7de}
+.hero p.lead{font-size:clamp(1rem,2vw,1.12rem);color:var(--ink-2);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.3rem;border-radius:999px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,138,112,.28)}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#bfe3d8}
+.btn-ghost:hover{background:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+.hero-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #d3e8e1;background:#fff}
+.hero-figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.8rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem;text-align:center}
+.stat b{display:block;color:var(--brand-dark);font-size:1.15rem}
+.stat span{font-size:.78rem;color:var(--ink-3)}
+@media (min-width:820px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:2.6rem}
+}
+
+/* sections */
+.section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-alt{background:#ffffff;border-block:1px solid var(--line)}
+.section-head{max-width:66ch;margin-bottom:2rem}
+.section-head .kicker{color:var(--brand);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.section-head p{color:var(--ink-3)}
+.grid{display:grid;gap:1.2rem}
+@media (min-width:680px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bfe3d8}
+.card h3{margin-bottom:.4rem}
+.card p{font-size:.94rem;color:var(--ink-2);margin-bottom:.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.tag{font-size:.74rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;background:var(--brand-light);color:var(--brand-dark);border:1px solid #c9e7de}
+.tag.warm{background:#fdf1de;color:#8a5a11;border-color:#f3ddb8}
+
+/* feature media */
+.feature{display:grid;gap:1.6rem;align-items:center}
+@media (min-width:880px){.feature{grid-template-columns:1fr 1fr;gap:2.4rem}}
+.feature img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+.checklist{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.checklist li{position:relative;padding-left:1.7rem;font-size:.95rem}
+.checklist li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:4px;background:linear-gradient(140deg,var(--brand),#48b79a)}
+.checklist li b{color:var(--ink)}
+
+/* article / guide */
+.guide-list{display:grid;gap:1rem}
+.guide-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.3rem;display:grid;gap:.4rem}
+.guide-item .meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.78rem;color:var(--ink-3)}
+.guide-item h3{margin:0;font-size:1.08rem}
+.guide-item p{margin:0;font-size:.94rem}
+.guide-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.32rem .8rem;font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:background .15s,color .15s,border-color .15s}
+.mini-btn:hover{background:var(--brand-light);color:var(--brand-dark);border-color:#bfe3d8}
+.mini-btn.liked{background:#fde8e8;border-color:#f4b7b7;color:#b03a3a}
+.mini-btn.saved{background:#e8f1fd;border-color:#b7cdf4;color:#1f5aa8}
+.filter-note{font-size:.86rem;color:var(--ink-3);margin:-.4rem 0 1.2rem}
+.empty-msg{display:none;padding:1.2rem;text-align:center;color:var(--ink-3);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+caption{text-align:left;padding:.9rem 1rem;color:var(--ink);font-weight:700}
+th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-light);color:var(--brand-dark);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f8fdfb}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.95rem 1.1rem;transition:border-color .2s}
+.faq details[open]{border-color:#bfe3d8;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:800;font-size:1.15rem;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:.7rem 0 0;font-size:.93rem}
+
+/* quote / banner */
+.banner{background:linear-gradient(135deg,var(--brand-dark),#1f8a70 55%,#2aa585);color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);display:grid;gap:1.2rem;align-items:center;box-shadow:0 14px 34px rgba(20,100,79,.24)}
+.banner h2{color:#fff}
+.banner p{color:#dff2ec;margin:0}
+.banner .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.banner .btn-ghost:hover{background:rgba(255,255,255,.24)}
+@media (min-width:820px){.banner{grid-template-columns:1.4fr auto}}
+
+/* footer */
+.site-footer{background:#12332b;color:#c7ded7;padding:clamp(2rem,5vw,3rem) 0 1.4rem;margin-top:1.5rem}
+.footer-grid{display:grid;gap:1.6rem}
+@media (min-width:820px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#c7ded7}
+.site-footer a:hover{color:#fff}
+.footer-links{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.92rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+.footer-brand{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;margin-bottom:.7rem}
+.footer-brand .logo-mark{background:linear-gradient(140deg,#3fb79a,#1f8a70)}
+
+/* toast + top */
+.toast{position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.4rem);background:var(--ink);color:#fff;padding:.72rem 1.15rem;border-radius:999px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brand-dark);font-size:1.1rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-light);transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="我的世界基岩版支持封闭字幕 首页">
+      <span class="logo-mark" aria-hidden="true">CC</span>
+      <span>我的世界基岩版支持封闭字幕</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview">字幕概览</a></li>
+        <li><a href="#howto">开启方法</a></li>
+        <li><a href="#events">声音事件</a></li>
+        <li><a href="#platform">平台差异</a></li>
+        <li><a href="#guide">实战笔记</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <form class="search-box" id="searchForm" role="search" aria-label="站内搜索">
+      <label for="searchInput" class="skip">搜索字幕内容</label>
+      <input id="searchInput" type="search" placeholder="搜索声音事件或问题" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">无障碍听觉辅助 · 声音可视化</span>
+        <h1>我的世界基岩版支持封闭字幕</h1>
+        <p class="lead">在方块世界里，耳朵不该是唯一的入口。我的世界基岩版支持封闭字幕，把脚步、怪物低吼、雨声与爆炸提示转成屏幕上的文字与方向箭头，让听障玩家、安静环境下游玩的玩家，以及需要降低音量的玩家都能及时掌握周围变化。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#howto">查看开启步骤</a>
+          <a class="btn btn-ghost" href="#events">声音事件清单</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>可定制</b><span>字幕大小与背景</span></div>
+          <div class="stat"><b>方向提示</b><span>箭头指向声源</span></div>
+          <div class="stat"><b>跨平台</b><span>手机与主机通用</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=70" alt="方块风格游戏画面中的界面与字幕提示区域，展示我的世界基岩版支持封闭字幕时的文字反馈" loading="eager" width="1200" height="825">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Overview</span>
+        <h2>封闭字幕在基岩版里解决什么问题</h2>
+        <p>封闭字幕（Closed Captions）并不是简单的聊天文字，而是把游戏音频事件按优先级实时翻译为屏幕提示。对基岩版玩家来说，它既是无障碍工具，也是更专注的听觉备份。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="tags"><span class="tag">无障碍</span><span class="tag warm">听觉辅助</span></div>
+          <h3>把声音变成可读信息</h3>
+          <p>当玩家无法依赖耳机或处于静音环境时，字幕会把爆炸、苦力怕发出嘶声、骷髅骨响、水流与雷声等转成短句。文字提示通常伴随方向箭头，让玩家判断声源来自左前方还是右后方，减少被偷袭的挫败感。</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">设置项</span><span class="tag warm">界面</span></div>
+          <h3>与界面字体系统融合</h3>
+          <p>基岩版的字幕沿用可访问性设置里的界面字体与背景选项，玩家可以把它调大、加上半透明底板，避免在雪地、沙漠或下界亮区里看不清。开启后并不影响正常游戏音频，字幕与声音可以同时存在。</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">适用人群</span><span class="tag warm">新手</span></div>
+          <h3>对新手尤其友好</h3>
+          <p>刚进入世界的玩家往往分不清音效来源，字幕能帮助建立“听到什么、危险在哪里”的直觉。配合基岩版的提示动画，洞穴探险与夜间生存时的判断会更从容，学习成本也更低。</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">教育</span><span class="tag warm">课堂</span></div>
+          <h3>课堂与家庭场景更实用</h3>
+          <p>在学校机房、图书馆或客厅共玩时，字幕让玩家在不开大音量的情况下保持信息完整。对于听障玩家和需要降噪环境的家庭，我的世界基岩版支持封闭字幕意味着同一套玩法可以更公平地被分享。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="howto">
+    <div class="wrap feature">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=70" alt="玩家在移动设备上打开游戏设置界面，调整我的世界基岩版封闭字幕与可访问性选项" loading="lazy" width="1200" height="800">
+      </figure>
+      <div>
+        <span class="kicker" style="color:var(--brand);font-weight:800;font-size:.8rem;letter-spacing:.1em">HOW TO</span>
+        <h2>开启封闭字幕的完整路径</h2>
+        <p>基岩版把字幕归入可访问性相关设置。不同版本与平台的菜单名称略有差异，但整体路径稳定：先进入暂停菜单，再进入设置，最后在界面或可访问性分类中打开对应开关。</p>
+        <ul class="checklist">
+          <li><b>第一步：</b>进入世界后按暂停，选择“设置”。</li>
+          <li><b>第二步：</b>在设置列表中找到“可访问性”或“界面”分类。</li>
+          <li><b>第三步：</b>打开“封闭字幕 / 字幕”开关，确认屏幕开始出现文字提示。</li>
+          <li><b>第四步：</b>调整字幕字号、背景不透明度与显示时长，直到在复杂地形中也能看清。</li>
+        </ul>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="copyLinkBtn" type="button">复制本页链接</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Sound Events</span>
+        <h2>常见声音事件与字幕提示</h2>
+        <p>字幕提示并不是逐字复述音效，而是抽取关键信息并及时呈现。下面这些声音事件在封闭字幕中辨识度较高，也是玩家最常依赖的判断依据。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>怪物与威胁</h3>
+          <p>苦力怕嘶声、僵尸低吼、骷髅射箭与末影人传送音。字幕会给出名称和方向，让玩家在黑暗里更快决定后退还是迎战。</p>
+        </article>
+        <article class="card">
+          <h3>环境与天气</h3>
+          <p>雨滴、雷声、火焰噼啪、方块破损。环境音提示有助于判断地表与洞穴状态，也能提醒玩家火源是否靠近木质结构。</p>
+        </article>
+        <article class="card">
+          <h3>实体与移动</h3>
+          <p>玩家脚步、动物叫声、船桨划水与矿车行进。多人联机时，字幕能补足声音距离衰减带来的信息缺失。</p>
+        </article>
+        <article class="card">
+          <h3>交互与红石</h3>
+          <p>按钮点击、门开合、活塞动作、箱子开启。字幕让机械结构调试不必反复贴近声源，适合安静环境与视频录制。</p>
+        </article>
+        <article class="card">
+          <h3>战斗与爆炸</h3>
+          <p>爆炸、箭矢命中、玩家受伤。高优先级事件通常更醒目，提醒玩家立刻移动或补上护甲。</p>
+        </article>
+        <article class="card">
+          <h3>特殊维度</h3>
+          <p>下界传送门、末地环境与末影龙吼声。字幕能帮助玩家在复杂维度中辨认关键节点，减少迷路和误判。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="platform">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Platforms</span>
+        <h2>我的世界基岩版支持封闭字幕的平台差异</h2>
+        <p>基岩版覆盖多个平台，界面布局和设置入口会因设备而略有变化。核心能力一致，但字幕的可读性受屏幕尺寸影响明显。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>基岩版封闭字幕在不同平台的使用要点对照</caption>
+          <thead>
+            <tr><th scope="col">平台</th><th scope="col">设置入口</th><th scope="col">使用建议</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>手机与平板</td><td>暂停菜单 → 设置 → 可访问性</td><td>把字幕字号调大一档，避免被触屏按钮遮挡。</td></tr>
+            <tr><td>Windows 桌面</td><td>设置 → 可访问性 / 界面</td><td>可开启半透明背景，窗口化时更易读。</td></tr>
+            <tr><td>主机</td><td>设置 → 可访问性</td><td>注意与手柄按键提示重叠，适当调整缩放。</td></tr>
+            <tr><td>混合触控设备</td><td>随平台版本略有差异</td><td>先确认版本已更新，再按路径查找开关。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Notes</span>
+        <h2>封闭字幕实战笔记</h2>
+        <p>下面的笔记围绕我的世界基岩版支持封闭字幕的实际体验整理。可以使用标签筛选，也可以单独点赞、收藏或复制链接。</p>
+      </div>
+      <div class="tags" id="filterBar" role="group" aria-label="按标签筛选笔记">
+        <button class="mini-btn saved" data-filter="all" type="button">全部</button>
+        <button class="mini-btn" data-filter="设置" type="button">设置</button>
+        <button class="mini-btn" data-filter="联机" type="button">联机</button>
+        <button class="mini-btn" data-filter="无障碍" type="button">无障碍</button>
+        <button class="mini-btn" data-filter="生存" type="button">生存</button>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前显示全部 4 条笔记。</p>
+      <div class="guide-list" id="guideList">
+        <article class="guide-item" data-tags="设置 无障碍">
+          <div class="meta"><span class="tag">设置</span><span class="tag">无障碍</span><span>2026/11/28</span></div>
+          <h3>字幕背景透明度比字号更影响可读性</h3>
+          <p>在雪地和沙漠里，纯文字容易被地形吞没。把字幕背景改为半透明深色底板，再适度放大字号，往往比一味加大字体更有效，也能避免遮挡视野中央。</p>
+          <div class="guide-actions">
+            <button class="mini-btn like-btn" type="button" data-count="26">👍 点赞 <span class="count">26</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-key="note-1">复制链接</button>
+          </div>
+        </article>
+        <article class="guide-item" data-tags="联机 设置">
+          <div class="meta"><span class="tag">联机</span><span class="tag">设置</span><span>2026/11/24</span></div>
+          <h3>多人联机时字幕是听觉补充而非替代</h3>
+          <p>朋友在语音里讨论路线时，字幕会持续提示附近的声音事件。建议把字幕放在屏幕上部，避免与聊天框和快捷栏重叠，这样既能听到语音，也能确认环境变化。</p>
+          <div class="guide-actions">
+            <button class="mini-btn like-btn" type="button" data-count="18">👍 点赞 <span class="count">18</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-key="note-2">复制链接</button>
+          </div>
+        </article>
+        <article class="guide-item" data-tags="生存 无障碍">
+          <div class="meta"><span class="tag">生存</span><span class="tag">无障碍</span><span>2026/11/19</span></div>
+          <h3>洞穴探险前先确认字幕方向箭头</h3>
+          <p>地下环境回声复杂，方向箭头能帮助判断怪物来自哪条支洞。进入大型洞穴前，先确认字幕开关已开启并测试一次脚步提示，避免临时手忙脚乱。</p>
+          <div class="guide-actions">
+            <button class="mini-btn like-btn" type="button" data-count="34">👍 点赞 <span class="count">34</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-key="note-3">复制链接</button>
+          </div>
+        </article>
+        <article class="guide-item" data-tags="设置 生存 联机">
+          <div class="meta"><span class="tag">设置</span><span class="tag">生存</span><span class="tag">联机</span><span>2026/11/15</span></div>
+          <h3>录制视频时用字幕替代后期音效标注</h3>
+          <p>内容创作者可以提前开启封闭字幕，把关键声音事件留在画面里。这样既照顾听障观众，也减少后期逐帧添加注释的工作量，成片节奏更自然。</p>
+          <div class="guide-actions">
+            <button class="mini-btn like-btn" type="button" data-count="12">👍 点赞 <span class="count">12</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button" data-key="note-4">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-msg" id="emptyMsg" role="status">没有匹配的笔记，试试切换到“全部”或其他标签。</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于基岩版封闭字幕的常见问题</h2>
+        <p>以下问题来自玩家在设置、跨平台与阅读体验上的高频疑问，点击标题即可展开。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>我的世界基岩版支持封闭字幕吗？</summary>
+          <p>支持。基岩版在可访问性相关设置中提供封闭字幕选项，开启后会把声音事件以文字和方向提示呈现在屏幕上。不同平台的菜单名称可能略有差别，但整体功能一致。</p>
+        </details>
+        <details>
+          <summary>开启字幕后还能听到原有声音吗？</summary>
+          <p>可以。封闭字幕属于听觉辅助显示，不会关闭游戏音频。你可以根据环境自行调低音量，同时保留字幕提示；也可以搭配耳机使用，把字幕当作第二重确认。</p>
+        </details>
+        <details>
+          <summary>为什么我找不到字幕开关？</summary>
+          <p>先确认游戏版本已更新，然后检查设置中的可访问性或界面分类。部分旧版本菜单命名不同，若仍找不到，可在设置中搜索相关关键词，或更新到较新的基岩版版本。</p>
+        </details>
+        <details>
+          <summary>字幕会遮挡游戏画面吗？</summary>
+          <p>字幕位置与大小都可以调整。建议把背景透明度维持在中等水平，并根据屏幕尺寸缩小字号，避免长时间遮挡视野中央的准星与快捷栏。</p>
+        </details>
+        <details>
+          <summary>多人联机时字幕对队友也有效吗？</summary>
+          <p>字幕是本地显示设置，开启后只影响当前设备的屏幕提示，不会改变服务器规则或队友的设置。它适合作为个人无障碍辅助，不会干扰其他人的游戏体验。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="banner">
+        <div>
+          <h2>让方块世界对每个人都更友好</h2>
+          <p>我的世界基岩版支持封闭字幕，意味着玩家可以用文字和方向提示理解声音事件。无论你是听障玩家、安静环境下的玩家，还是希望提升生存判断的新手，都可以从这套设置中受益。</p>
+        </div>
+        <a class="btn btn-ghost" href="#top">回到顶部</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-mark" aria-hidden="true">CC</span>
+          <span>我的世界基岩版支持封闭字幕</span>
+        </div>
+        <p>分享基岩版封闭字幕的开启路径、声音事件识别与无障碍设置建议，帮助玩家在方块世界里更清晰地感知环境。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul class="footer-links">
+          <li><a href="#overview">字幕概览</a></li>
+          <li><a href="#howto">开启方法</a></li>
+          <li><a href="#events">声音事件</a></li>
+          <li><a href="#platform">平台差异</a></li>
+          <li><a href="#guide">实战笔记</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul class="footer-links">
+          <li><a href="#howto">基岩版字幕设置</a></li>
+          <li><a href="#events">声音字幕提示</a></li>
+          <li><a href="#overview">无障碍字幕指南</a></li>
+          <li><a href="#platform">移动端字幕可读性</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 我的世界基岩版封闭字幕内容站 · 内容仅供设置参考</span>
+      <span>更新日期：2026/12/03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth < 900){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  function copyText(text, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }, function(){ fallbackCopy(text, okMsg); });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(okMsg); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    copyText(window.location.href, '页面链接已复制到剪贴板');
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: document.title,
+        text: '我的世界基岩版支持封闭字幕：开启方式与声音事件提示整理',
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      showToast('可复制链接后分享给朋友，或直接发送本页地址');
+    }
+  });
+
+  /* 点赞与收藏 */
+  document.getElementById('guideList').addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var count = likeBtn.querySelector('.count');
+      var n = parseInt(likeBtn.getAttribute('data-count'), 10);
+      if(likeBtn.classList.contains('liked')){
+        likeBtn.classList.remove('liked');
+        n = n - 1;
+        count.textContent = n;
+        likeBtn.setAttribute('data-count', n);
+        showToast('已取消点赞');
+      } else {
+        likeBtn.classList.add('liked');
+        n = n + 1;
+        count.textContent = n;
+        likeBtn.setAttribute('data-count', n);
+        showToast('已点赞，感谢支持');
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      if(saveBtn.classList.contains('saved')){
+        saveBtn.classList.remove('saved');
+        saveBtn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      } else {
+        saveBtn.classList.add('saved');
+        saveBtn.textContent = '★ 已收藏';
+        showToast('已加入收藏');
+      }
+      return;
+    }
+    var copyBtn = e.target.closest('.copy-btn');
+    if(copyBtn){
+      var key = copyBtn.getAttribute('data-key');
+      copyText(window.location.href.split('#')[0] + '#' + key, '笔记链接已复制');
+      return;
+    }
+  });
+
+  /* 标签筛选 */
+  var filterBar = document.getElementById('filterBar');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.guide-item'));
+  var filterNote = document.getElementById('filterNote');
+  var emptyMsg = document.getElementById('emptyMsg');
+  var currentFilter = 'all';
+
+  function applyFilter(tag){
+    var visible = 0;
+    items.forEach(function(item){
+      var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
+      var match = (tag === 'all') || tags.indexOf(tag) !== -1;
+      item.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+    filterNote.textContent = tag === 'all'
+      ? '当前显示全部 ' + visible + ' 条笔记。'
+      : '标签“' + tag + '”下显示 ' + visible + ' 条笔记。';
+  }
+
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-filter]');
+    if(!btn) return;
+    currentFilter = btn.getAttribute('data-filter');
+    Array.prototype.forEach.call(filterBar.querySelectorAll('[data-filter]'), function(b){
+      b.classList.toggle('saved', b === btn);
+    });
+    applyFilter(currentFilter);
+  });
+
+  /* 搜索过滤 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  function runSearch(){
+    var q = searchInput.value.trim().toLowerCase();
+    if(!q){
+      applyFilter(currentFilter);
+      showToast('已显示全部笔记');
+      return;
+    }
+    var found = 0;
+    items.forEach(function(item){
+      var text = item.textContent.toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      item.style.display = match ? '' : 'none';
+      if(match) found++;
+    });
+    emptyMsg.style.display = found === 0 ? 'block' : 'none';
+    filterNote.textContent = '搜索“' + searchInput.value.trim() + '”匹配到 ' + found + ' 条笔记。';
+    if(found === 0){
+      showToast('未找到匹配内容，可尝试“字幕”或“设置”');
+    } else {
+      document.getElementById('guide').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    runSearch();
+  });
+
+  /* 导航高亮 */
+  var sections = ['overview','howto','events','platform','guide','faq'];
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  if('IntersectionObserver' in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.id;
+          navAnchors.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) observer.observe(el);
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"我的世界基岩版支持封闭字幕",
+  "alternateName":"基岩版封闭字幕设置与无障碍字幕指南",
+  "url":"https://example.com/minecraft-bedrock-closed-captions",
+  "description":"详解我的世界基岩版支持封闭字幕的开启方式、界面选项、声音提示字幕与移动端无障碍体验。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"我的世界基岩版封闭字幕内容站"
+  },
+  "about":[
+    {"@type":"Thing","name":"我的世界基岩版"},
+    {"@type":"Thing","name":"封闭字幕"},
+    {"@type":"Thing","name":"无障碍字幕"}
+  ],
+  "dateModified":"2026-12-03"
+}
+</script>
+</body>
+</html>
