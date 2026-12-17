@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新农扶导航网_涉农政策补贴查询_乡村振兴信息平台</title>
+<meta name="description" content="新农扶导航网汇集涉农政策、补贴申报、农业技术、农产品产销与乡村创业资讯，一站式导航助力农户与合作组织把握扶持机遇。">
+<meta name="keywords" content="新农扶导航网,涉农政策,农业补贴查询,乡村振兴,农产品产销,农业技术,新型农业经营主体">
+<meta name="author" content="新农扶导航网">
+<meta property="og:title" content="新农扶导航网_涉农政策补贴查询_乡村振兴信息平台">
+<meta property="og:description" content="一站式涉农政策导航平台，聚合补贴申报指南、农业技术科普与产销对接资讯。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.xinnongfu.example/">
+<style>
+  :root{
+    --green-900:#14352a;
+    --green-700:#1e5f47;
+    --green-500:#2f8b62;
+    --green-300:#8ecfae;
+    --green-050:#eaf6ef;
+    --gold:#c98a1c;
+    --gold-050:#fdf4e2;
+    --ink:#17241f;
+    --ink-soft:#4a5c55;
+    --line:#d5e4db;
+    --bg:#f5faf7;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 22px rgba(20,53,42,.09);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:clamp(15px,.62vw + 13.2px,17px);
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--green-700);text-decoration:none;}
+  a:hover{color:var(--gold);}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+    border-radius:6px;
+  }
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.1rem;}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--green-700);color:#fff;padding:.6rem 1rem;z-index:99;}
+  .skip:focus{left:.6rem;top:.6rem;}
+
+  /* ===== Header ===== */
+  header.site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{display:flex;align-items:center;gap:1rem;min-height:64px;}
+  .logo{
+    font-size:1.22rem;font-weight:800;letter-spacing:.02em;
+    color:var(--green-900);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+  }
+  .logo-mark{
+    width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--green-500),var(--green-900));
+    display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700;
+  }
+  nav.main-nav{margin-left:auto;}
+  .nav-list{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;}
+  .nav-list a{
+    display:block;padding:.42rem .72rem;border-radius:9px;
+    font-size:.95rem;font-weight:600;color:var(--ink-soft);
+    transition:background .2s,color .2s,transform .2s;
+  }
+  .nav-list a:hover{background:var(--green-050);color:var(--green-700);}
+  .nav-list a.active{background:var(--green-700);color:#fff;}
+  .nav-toggle{
+    display:none;margin-left:auto;background:var(--green-050);border:1px solid var(--line);
+    color:var(--green-900);font-size:.95rem;font-weight:700;
+    padding:.45rem .8rem;border-radius:10px;cursor:pointer;
+  }
+  @media (max-width:900px){
+    .nav-toggle{display:block;}
+    nav.main-nav{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);
+      display:none;
+    }
+    nav.main-nav.open{display:block;}
+    .nav-list{flex-direction:column;padding:.5rem .9rem .9rem;gap:.15rem;}
+    .nav-list a{padding:.65rem .8rem;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(1200px 420px at 80% -10%, rgba(47,139,98,.55), transparent 60%),
+      linear-gradient(140deg,#14352a 0%,#1e5f47 55%,#2f8b62 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=60") center/cover no-repeat;
+    opacity:.16;mix-blend-mode:luminosity;
+  }
+  .hero-inner{position:relative;z-index:2;padding:clamp(2.6rem,7vw,4.6rem) 0 clamp(2.2rem,6vw,4rem);}
+  .hero h1{
+    font-size:clamp(1.65rem,4.2vw,2.75rem);
+    line-height:1.28;margin:0 0 .9rem;font-weight:800;letter-spacing:.01em;
+    max-width:22em;
+  }
+  .hero p.lede{
+    max-width:44em;font-size:clamp(.98rem,1.4vw,1.1rem);
+    color:#deeee5;margin:0 0 1.6rem;
+  }
+  .badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;}
+  .badge{
+    font-size:.82rem;font-weight:700;padding:.28rem .72rem;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#eaf6ef;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;}
+  .btn{
+    display:inline-block;padding:.72rem 1.35rem;border-radius:11px;
+    font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  }
+  .btn-primary{background:var(--gold);color:#2a1b04;}
+  .btn-primary:hover{background:#e0a02a;transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,138,28,.35);color:#2a1b04;}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5);}
+  .btn-ghost:hover{background:#fff;color:var(--green-900);transform:translateY(-2px);}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:1rem;margin-top:2.4rem;
+  }
+  .stat{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+    border-radius:var(--radius);padding:.9rem 1rem;
+  }
+  .stat b{display:block;font-size:clamp(1.25rem,2.4vw,1.7rem);color:#fff;line-height:1.2;}
+  .stat span{font-size:.82rem;color:#cfe6d9;}
+
+  /* ===== Sections ===== */
+  section{padding:clamp(2.4rem,6vw,4rem) 0;}
+  section:nth-of-type(even){background:var(--white);}
+  .sec-head{max-width:52em;margin-bottom:1.9rem;}
+  .sec-head .kicker{
+    display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.14em;
+    color:var(--green-500);text-transform:uppercase;margin-bottom:.5rem;
+  }
+  .sec-head h2{
+    font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.35;margin:0 0 .7rem;
+    color:var(--green-900);font-weight:800;
+  }
+  .sec-head p{margin:0;color:var(--ink-soft);}
+
+  /* ===== 导航卡片网格 ===== */
+  .filter-bar{
+    display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem;
+  }
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:.4rem .9rem;border-radius:999px;font-size:.88rem;font-weight:700;cursor:pointer;
+    transition:all .18s;
+  }
+  .chip:hover{border-color:var(--green-300);color:var(--green-700);background:var(--green-050);}
+  .chip[aria-pressed="true"]{background:var(--green-700);border-color:var(--green-700);color:#fff;}
+  .search-box{
+    margin-left:auto;display:flex;align-items:center;gap:.4rem;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:.28rem .5rem .28rem .9rem;
+  }
+  .search-box input{
+    border:0;background:transparent;font:inherit;font-size:.9rem;min-width:11rem;color:var(--ink);
+  }
+  .search-box input:focus{outline:none;}
+  .search-box button{
+    border:0;background:var(--green-700);color:#fff;border-radius:999px;
+    padding:.34rem .85rem;font-size:.83rem;font-weight:700;cursor:pointer;
+  }
+  .search-box button:hover{background:var(--gold);color:#2a1b04;}
+  @media (max-width:700px){
+    .search-box{margin-left:0;width:100%;}
+    .search-box input{min-width:0;flex:1;font-size:16px;}
+  }
+
+  .card-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:1.1rem;
+  }
+  .ncard{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.15rem 1.15rem 1rem;display:flex;flex-direction:column;gap:.55rem;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .ncard:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow);
+    border-color:var(--green-300);
+  }
+  .ncard .tag{
+    align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.04em;
+    color:var(--green-700);background:var(--green-050);border-radius:6px;padding:.15rem .5rem;
+  }
+  .ncard h3{margin:0;font-size:1.03rem;line-height:1.45;color:var(--green-900);}
+  .ncard p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+  .ncard .foot{
+    margin-top:auto;display:flex;align-items:center;gap:.6rem;
+    padding-top:.7rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink-soft);
+  }
+  .like-btn{
+    margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:999px;padding:.22rem .72rem;font-size:.8rem;font-weight:700;cursor:pointer;
+    transition:all .18s;
+  }
+  .like-btn:hover{border-color:var(--gold);color:var(--gold);}
+  .like-btn.liked{background:var(--gold-050);border-color:var(--gold);color:var(--gold);}
+  .no-result{
+    grid-column:1/-1;text-align:center;color:var(--ink-soft);
+    padding:2.2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  /* ===== 时间线 ===== */
+  .timeline{list-style:none;margin:0;padding:0;position:relative;}
+  .timeline::before{
+    content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--green-300),var(--green-050));
+  }
+  .timeline li{
+    position:relative;padding:0 0 1.5rem 2.4rem;
+  }
+  .timeline li::before{
+    content:"";position:absolute;left:4px;top:.5rem;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:3px solid var(--green-500);
+  }
+  .timeline h3{margin:0 0 .3rem;font-size:1.03rem;color:var(--green-900);}
+  .timeline .date{
+    display:inline-block;font-size:.78rem;font-weight:800;color:var(--gold);
+    background:var(--gold-050);border-radius:6px;padding:.1rem .5rem;margin-bottom:.35rem;
+  }
+  .timeline p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+  /* ===== 图文分栏 ===== */
+  .split{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;
+  }
+  .split figure{margin:0;}
+  .split figure img{border-radius:var(--radius);box-shadow:var(--shadow);}
+  .split figcaption{font-size:.82rem;color:var(--ink-soft);margin-top:.6rem;text-align:center;}
+  @media (max-width:820px){
+    .split{grid-template-columns:1fr;}
+    .split figure{order:-1;}
+  }
+
+  /* ===== 场景卡 ===== */
+  .scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;}
+  .scene{
+    background:linear-gradient(180deg,#fff,var(--green-050));
+    border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+    transition:box-shadow .2s,transform .2s;
+  }
+  .scene:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+  .scene .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:var(--green-700);color:#fff;font-weight:800;font-size:1rem;margin-bottom:.7rem;
+  }
+  .scene h3{margin:0 0 .4rem;font-size:1.04rem;color:var(--green-900);}
+  .scene p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+  /* ===== 精选介绍 ===== */
+  .feature-list{display:grid;gap:1rem;}
+  .feature{
+    background:#fff;border:1px solid var(--line);border-left:5px solid var(--green-500);
+    border-radius:var(--radius);padding:1.15rem 1.25rem;
+  }
+  .feature h3{margin:0 0 .4rem;font-size:1.05rem;color:var(--green-900);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;}
+  .feature p{margin:0;font-size:.93rem;color:var(--ink-soft);}
+  .feature .meta{font-size:.78rem;font-weight:800;color:var(--green-500);background:var(--green-050);padding:.1rem .5rem;border-radius:6px;}
+  .fav-btn{
+    margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:999px;padding:.2rem .75rem;font-size:.78rem;font-weight:700;cursor:pointer;
+    transition:all .18s;
+  }
+  .fav-btn:hover{border-color:var(--green-500);color:var(--green-700);}
+  .fav-btn.faved{background:var(--green-700);border-color:var(--green-700);color:#fff;}
+
+  /* ===== FAQ ===== */
+  .faq{display:grid;gap:.7rem;max-width:56rem;}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+    padding:1rem 1.15rem;font:inherit;font-weight:700;color:var(--green-900);
+    display:flex;align-items:center;gap:.8rem;
+  }
+  .faq-q:hover{background:var(--green-050);}
+  .faq-q .arrow{margin-left:auto;transition:transform .22s;color:var(--green-500);font-size:.9rem;}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+  .faq-a{
+    display:none;padding:0 1.15rem 1.1rem;font-size:.93rem;color:var(--ink-soft);
+  }
+  .faq-item.open .faq-a{display:block;}
+
+  /* ===== 行动区 ===== */
+  .cta{
+    background:linear-gradient(135deg,var(--green-900),var(--green-700));
+    color:#eaf6ef;border-radius:18px;padding:clamp(1.5rem,4vw,2.6rem);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  }
+  .cta h2{margin:0 0 .7rem;font-size:clamp(1.25rem,2.4vw,1.7rem);color:#fff;}
+  .cta p{margin:0;font-size:.95rem;color:#d3e7dc;}
+  .cta-actions{display:grid;gap:.6rem;}
+  @media (max-width:760px){.cta{grid-template-columns:1fr;}}
+
+  /* ===== Footer ===== */
+  footer.site-foot{background:#0f2a21;color:#b9d4c6;padding:2.6rem 0 1.4rem;font-size:.9rem;}
+  .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.6rem;}
+  footer h3{color:#eaf6ef;font-size:.95rem;margin:0 0 .7rem;letter-spacing:.04em;}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+  footer a{color:#b9d4c6;}
+  footer a:hover{color:var(--gold);}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+    display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#8fb3a2;font-size:.84rem;
+  }
+
+  /* ===== 浮动与 Toast ===== */
+  .to-top{
+    position:fixed;right:1rem;bottom:1.2rem;z-index:60;
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;color:var(--green-700);font-size:1.1rem;font-weight:800;cursor:pointer;
+    box-shadow:var(--shadow);display:none;place-items:center;
+  }
+  .to-top.show{display:grid;}
+  .to-top:hover{background:var(--green-700);color:#fff;}
+  .toast{
+    position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+    background:var(--green-900);color:#fff;padding:.65rem 1.15rem;border-radius:10px;
+    font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:90;box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="logo"><span class="logo-mark" aria-hidden="true">农</span>新农扶导航网</div>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#nav-cards" class="active">导航大厅</a></li>
+        <li><a href="#calendar">申报日历</a></li>
+        <li><a href="#guide">申报指南</a></li>
+        <li><a href="#scene">适用场景</a></li>
+        <li><a href="#picks">精选资讯</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="badge-row">
+        <span class="badge">涉农政策一站导航</span>
+        <span class="badge">补贴申报节点提醒</span>
+        <span class="badge">新型经营主体服务</span>
+      </div>
+      <h1>新农扶导航网：把涉农政策与补贴入口收进一个页面</h1>
+      <p class="lede">从粮食直补、农机购置到冷链仓储与乡村创业，新农扶导航网按照“谁可以申报、什么时候申报、需要准备什么材料”重排信息，让农户、合作社与家庭农场少跑腿、少走弯路。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#nav-cards">进入导航大厅</a>
+        <a class="btn btn-ghost" href="#calendar">查看申报日历</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>312 项</b><span>已收录政策条目</span></div>
+        <div class="stat"><b>26 类</b><span>涉农补贴主题分类</span></div>
+        <div class="stat"><b>每日更新</b><span>申报窗口期提醒</span></div>
+        <div class="stat"><b>8 大区域</b><span>按产地匹配地方细则</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导航大厅 -->
+  <section id="nav-cards" aria-labelledby="h-nav-cards">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Navigation Hall</span>
+        <h2 id="h-nav-cards">导航大厅：按主题快速找到涉农入口</h2>
+        <p>把散落在不同主管部门的公开信息按主题合并展示，点击标签可以筛选，也可以用搜索框直接过滤条目标题与说明。下方每个条目都标注了适用主体与常见材料提示。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="政策主题筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="补贴" aria-pressed="false">补贴申领</button>
+        <button class="chip" data-filter="技术" aria-pressed="false">农技服务</button>
+        <button class="chip" data-filter="产销" aria-pressed="false">产销对接</button>
+        <button class="chip" data-filter="创业" aria-pressed="false">乡村创业</button>
+        <button class="chip" data-filter="金融" aria-pressed="false">农业金融</button>
+        <label class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索政策、补贴、技术关键词" aria-label="搜索导航条目">
+          <button type="button" id="searchBtn">搜索</button>
+        </label>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="ncard" data-cat="补贴">
+          <span class="tag">补贴申领</span>
+          <h3>耕地地力保护补贴查询入口</h3>
+          <p>面向承包耕地的农户与家庭农场，核对亩均标准、发放批次与银行卡到账情况，常见材料为土地承包经营权证明。</p>
+          <div class="foot"><span>适用：农户 / 家庭农场</span><button class="like-btn" type="button" data-base="128">赞 128</button></div>
+        </article>
+
+        <article class="ncard" data-cat="补贴">
+          <span class="tag">补贴申领</span>
+          <h3>农机购置与应用补贴目录</h3>
+          <p>涵盖拖拉机、播种机、植保无人机与烘干设备，按机具类型查看补贴比例与年度限额，需提供购机发票与机具铭牌照片。</p>
+          <div class="foot"><span>适用：合作社 / 农机户</span><button class="like-btn" type="button" data-base="96">赞 96</button></div>
+        </article>
+
+        <article class="ncard" data-cat="补贴">
+          <span class="tag">补贴申领</span>
+          <h3>种粮大户与规模经营奖补</h3>
+          <p>针对连片种植达到面积门槛的经营主体，按作物类型与复种指数分档，申报前需完成地块测绘与流转合同备案。</p>
+          <div class="foot"><span>适用：种粮大户</span><button class="like-btn" type="button" data-base="143">赞 143</button></div>
+        </article>
+
+        <article class="ncard" data-cat="技术">
+          <span class="tag">农技服务</span>
+          <h3>主要农作物绿色防控技术指引</h3>
+          <p>整理水稻、小麦、玉米的虫情测报节点与生物防治方案，附用药安全间隔期提示，适合基层农技员与种植户对照使用。</p>
+          <div class="foot"><span>适用：种植户 / 农技员</span><button class="like-btn" type="button" data-base="77">赞 77</button></div>
+        </article>
+
+        <article class="ncard" data-cat="技术">
+          <span class="tag">农技服务</span>
+          <h3>设施大棚保温与水肥一体化方案</h3>
+          <p>针对冬季棚室管理，给出保温被覆盖时段、滴灌配比与棚内湿度控制建议，并列出常见设备采购参考参数。</p>
+          <div class="foot"><span>适用：设施农业经营户</span><button class="like-btn" type="button" data-base="64">赞 64</button></div>
+        </article>
+
+        <article class="ncard" data-cat="产销">
+          <span class="tag">产销对接</span>
+          <h3>产地农产品批发市场行情信息</h3>
+          <p>按品类汇总蔬菜、水果与食用菌的到货量与价格区间，提供产地直供与订单农业的对接窗口，帮助判断上市节奏。</p>
+          <div class="foot"><span>适用：合作社 / 经纪人</span><button class="like-btn" type="button" data-base="112">赞 112</button></div>
+        </article>
+
+        <article class="ncard" data-cat="产销">
+          <span class="tag">产销对接</span>
+          <h3>冷链仓储与产地集配中心名录</h3>
+          <p>整理各地田头冷库、分选包装车间与集配中心的位置、容量和对外开放时段，便于错峰储藏与就近发货。</p>
+          <div class="foot"><span>适用：果蔬合作社</span><button class="like-btn" type="button" data-base="58">赞 58</button></div>
+        </article>
+
+        <article class="ncard" data-cat="创业">
+          <span class="tag">乡村创业</span>
+          <h3>返乡创业孵化基地入驻指引</h3>
+          <p>介绍免租期、场地面积、共享设备与创业辅导安排，附入驻申请表填写要点，适合返乡青年与小型加工团队。</p>
+          <div class="foot"><span>适用：返乡创业者</span><button class="like-btn" type="button" data-base="89">赞 89</button></div>
+        </article>
+
+        <article class="ncard" data-cat="创业">
+          <span class="tag">乡村创业</span>
+          <h3>农产品品牌培育与地理标志申报</h3>
+          <p>梳理商标注册、品质检测、产地环境证明的先后顺序，说明地理标志与区域公用品牌的联用规则与保护方式。</p>
+          <div class="foot"><span>适用：产业联合体</span><button class="like-btn" type="button" data-base="71">赞 71</button></div>
+        </article>
+
+        <article class="ncard" data-cat="金融">
+          <span class="tag">农业金融</span>
+          <h3>农业设施抵押贷款与担保服务</h3>
+          <p>汇总涉农信贷贴息、政府性融资担保与农权抵押的适用条件，提示额度、期限与还款方式，降低融资信息门槛。</p>
+          <div class="foot"><span>适用：家庭农场 / 企业</span><button class="like-btn" type="button" data-base="105">赞 105</button></div>
+        </article>
+
+        <article class="ncard" data-cat="金融">
+          <span class="tag">农业金融</span>
+          <h3>政策性农业保险投保须知</h3>
+          <p>覆盖种植险、养殖险与气象指数险，说明投保时间窗口、理赔单证清单与查勘定损流程，帮助经营主体控制生产风险。</p>
+          <div class="foot"><span>适用：全部农业主体</span><button class="like-btn" type="button" data-base="83">赞 83</button></div>
+        </article>
+
+        <article class="ncard" data-cat="补贴">
+          <span class="tag">补贴申领</span>
+          <h3>高标准农田建设项目对接</h3>
+          <p>面向村集体与新型经营主体，介绍田块整合、灌排配套与田间道路建设的申报通道，说明配套资金与管护约定。</p>
+          <div class="foot"><span>适用：村集体 / 合作社</span><button class="like-btn" type="button" data-base="67">赞 67</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 申报日历 -->
+  <section id="calendar" aria-labelledby="h-calendar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Filing Calendar</span>
+        <h2 id="h-calendar">申报日历：把关键时间点前置提醒</h2>
+        <p>多数涉农申报错过窗口期就要等下一年度。新农扶导航网按时间顺序整理常见节点，提前准备材料往往比临时补交更省心。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="date">每年 1—2 月</span>
+          <h3>冬春农业项目储备与入库</h3>
+          <p>不少地区在年初启动项目储备申报，合作社与农业企业需提前整理上年度经营数据、财务凭证与设备清单，形成项目建议书后纳入储备库，后续立项通常优先从库中选取。</p>
+        </li>
+        <li>
+          <span class="date">每年 3—4 月</span>
+          <h3>春耕物资与技术指导集中发布期</h3>
+          <p>这一阶段绿色防控方案、良种推荐目录与农机检修提示集中更新。种植户可结合本地气象预报调整播期，同时关注农资质量抽检通报，避免购买到不合格种子与肥料。</p>
+        </li>
+        <li>
+          <span class="date">每年 5—6 月</span>
+          <h3>夏粮规模经营奖补与农机补贴受理</h3>
+          <p>种粮大户与农机服务组织通常在此期间提交面积核定与购机补贴申请，需保留流转合同、作业记录与发票原件，核对机具型号与目录是否一致是关键一步。</p>
+        </li>
+        <li>
+          <span class="date">每年 7—9 月</span>
+          <h3>设施农业与冷链仓储项目申报</h3>
+          <p>针对大棚改造、田头冷库与分选设备，部分地区开展年中申报。建议提前落实用地手续与用电方案，并测算建成后的周转效率，让可行性论证更有说服力。</p>
+        </li>
+        <li>
+          <span class="date">每年 10—12 月</span>
+          <h3>政策性农险续保与年度总结评估</h3>
+          <p>年底是农险续保与项目绩效自评的集中时段。经营主体可同步梳理全年的补贴到账记录与生产投入台账，为下一年度的融资与申报留下清晰依据。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 申报指南 -->
+  <section id="guide" aria-labelledby="h-guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Application Guide</span>
+        <h2 id="h-guide">申报指南：材料、流程与常见退回原因</h2>
+        <p>把零散的申报经验归纳成可复用的步骤，帮助经营主体在提交前完成自查。</p>
+      </div>
+
+      <div class="split" style="margin-bottom:1.8rem;">
+        <div>
+          <h3 style="margin-top:0;color:var(--green-900);font-size:1.15rem;">四步完成一次涉农申报</h3>
+          <p><strong>第一步，确认主体资格。</strong>不同政策对经营主体类型、经营年限与规模门槛要求不同，家庭农场、农民专业合作社与农业企业的可申报范围存在差异，先看适用对象再谈材料最有效率。</p>
+          <p><strong>第二步，核对申报窗口与受理渠道。</strong>线上提交与线下窗口各有侧重，部分事项需要先由村级单位初审再逐级上报，跨层级流程要留足时间。</p>
+          <p><strong>第三步，准备证明材料。</strong>土地流转合同、经营台账、购置发票、检测报告与银行流水是最常见的五类材料。复印件需清晰可辨，加盖公章时注意骑缝位置。</p>
+          <p><strong>第四步，跟踪公示与验收。</strong>提交后留意公示名单与反馈期，涉及工程类项目的还需配合现场核验，验收资料与票据要一一对应，避免后续管护责任不清。</p>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=60" alt="农业技术人员在田间核对作物长势与种植台账，用于申报材料准备" loading="lazy" width="900" height="600">
+          <figcaption>田间核查与台账整理，是涉农申报中最容易被忽视的一环</figcaption>
+        </figure>
+      </div>
+
+      <div class="feature-list">
+        <article class="feature">
+          <h3><span class="meta">退回高频 01</span>面积与流转合同不一致<button class="fav-btn" type="button">收藏</button></h3>
+          <p>申报面积与合同面积、测绘面积三者对不上，是最常见的退回原因。建议在提交前统一以最新核定的地块数据为准，并在说明材料中标注地块编号，方便核查人员比对。</p>
+        </article>
+        <article class="feature">
+          <h3><span class="meta">退回高频 02</span>发票与机具目录不匹配<button class="fav-btn" type="button">收藏</button></h3>
+          <p>农机补贴申请中，发票开具时间、机具型号与年度目录必须相互对应。若购置时间跨越年度，需提前确认是否仍可纳入受理范围，并保留铭牌与出厂编号照片。</p>
+        </article>
+        <article class="feature">
+          <h3><span class="meta">退回高频 03</span>台账记录缺乏连续性<button class="fav-btn" type="button">收藏</button></h3>
+          <p>生产投入、农事操作与销售流向的记录如果断续，会削弱项目的可信度。建议按月归集投入品采购、用工与产量数据，形成可持续更新的基础台账。</p>
+        </article>
+        <article class="feature">
+          <h3><span class="meta">退回高频 04</span>用地与建设手续缺失<button class="fav-btn" type="button">收藏</button></h3>
+          <p>涉及建棚、建库的项目，用地性质与建设许可是前置条件。事前与主管部门沟通确认手续路径，可以避免投入后无法通过验收的被动局面。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 适用场景 -->
+  <section id="scene" aria-labelledby="h-scene">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Who It Serves</span>
+        <h2 id="h-scene">适用场景：不同主体在新农扶导航网上的使用方式</h2>
+        <p>同一套信息，不同身份的关注点并不相同。以下四类场景对应常见的使用路径。</p>
+      </div>
+      <div class="scene-grid">
+        <article class="scene">
+          <div class="ico" aria-hidden="true">农</div>
+          <h3>小农户：先看直接到户的补贴</h3>
+          <p>关注耕地地力保护补贴、良种补贴与农资价格提示，重点核对发放批次与到账进度，材料以土地承包证明和银行账户信息为主。</p>
+        </article>
+        <article class="scene">
+          <div class="ico" aria-hidden="true">合</div>
+          <h3>合作社：盯住项目与设备类机会</h3>
+          <p>更关心高标准农田、冷链仓储与农机购置的申报衔接，需要统筹成员面积、设备清单与配套资金，并考虑建成后的运营与管护安排。</p>
+        </article>
+        <article class="scene">
+          <div class="ico" aria-hidden="true">企</div>
+          <h3>农业企业：关注品牌与金融支持</h3>
+          <p>关注地理标志、绿色食品认证与涉农信贷贴息，重视知识产权布局、检测报告时效与融资杠杆，常需跨部门协同准备申报材料。</p>
+        </article>
+        <article class="scene">
+          <div class="ico" aria-hidden="true">技</div>
+          <h3>基层农技员：做技术要点速查</h3>
+          <p>需要快速调取绿色防控节点、良种目录与灾害应对指引，用于现场指导与培训宣讲，强调信息的时效性与可操作性。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选资讯 -->
+  <section id="picks" aria-labelledby="h-picks">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Selected Readings</span>
+        <h2 id="h-picks">精选资讯：值得回看的几条涉农动态</h2>
+        <p>以下内容围绕政策衔接、产销变化与技术升级三个方向展开，适合在申报准备期集中阅读。</p>
+      </div>
+
+      <div class="split" style="margin-bottom:2rem;">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=60" alt="成片的绿色农田与灌渠，展示高标准农田建设后的田块布局" loading="lazy" width="900" height="600">
+          <figcaption>高标准农田建设带来的田块整合，正在改变规模化经营的节奏</figcaption>
+        </figure>
+        <div>
+          <h3 style="margin-top:0;color:var(--green-900);font-size:1.15rem;">田块整合之后，经营主体该补上哪一课</h3>
+          <p>当零散耕地通过整治连成片，机械化作业效率明显提升，但随之而来的用水调度、用工组织与仓储周转也提出了新要求。许多合作社在这一阶段发现，原有凭经验安排的方式已经难以支撑更大规模的运营。</p>
+          <p>比较务实的做法是把作业计划拆解到周，用简单表格记录耕、种、管、收各环节的人力与油耗，再结合气象与市场价格调整节奏。数据连续积累两到三季后，无论是申请项目还是与收购方谈判，都更有底气。</p>
+          <p>与此同时，农田基础设施的管护责任需要在建设之初就写清楚。灌渠清淤、道路维护与设备保养如果无人负责，几年之后效益就会打折扣。把管护条款纳入合作协议，是对项目效益的长期保护。</p>
+        </div>
+      </div>
+
+      <div class="feature-list">
+        <article class="feature">
+          <h3><span class="meta">产销观察</span>产地直供正在改变蔬菜上市节奏</h3>
+          <p>随着田头冷藏与分选能力增强，越来越多的合作社不再急于在采收当天出货，而是依据行情与品质分级分批投放。这种变化让短期价格波动的冲击有所缓和，也对预冷、包装与订单履约能力提出了更高要求。对新农扶导航网的使用者来说，尽早了解本地冷链资源分布，往往能在关键节点抢到周转空间。</p>
+        </article>
+        <article class="feature">
+          <h3><span class="meta">技术趋势</span>植保无人机服务组织化程度提升</h3>
+          <p>过去农户自行购机易出现闲置，如今由服务组织按亩承接作业更常见。飞防参数、药剂配比与作业时段的选择直接影响效果，服务方与种植户之间应事先明确作物长势、防治目标与相邻地块避让要求，减少药害与漂移纠纷。相关作业记录也可作为绿色防控项目申报的过程性材料。</p>
+        </article>
+        <article class="feature">
+          <h3><span class="meta">政策衔接</span>贴息与担保如何组合使用更稳</h3>
+          <p>涉农信贷常见的问题是额度与周期不匹配：设备投入回收期长，而流动资金需求集中。合理做法是把长期设施类需求与短期收购类需求区分开，分别匹配贴息贷款与担保增信，避免短期到期压力挤压生产经营。提前与金融机构沟通还款节奏，比事后展期更从容。</p>
+        </article>
+        <article class="feature">
+          <h3><span class="meta">经营提示</span>家庭农场的账目要做到可核查</h3>
+          <p>不少家庭农场把经营收支与家庭开支混在一起，到了申报或融资环节才发现难以说明。建议开设专用账户，按季度整理收入、成本与固定资产清单，保留大额支出的合同与发票。账目清晰不仅方便申报，也能帮助经营者看清哪类作物、哪段时期真正带来收益。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="h-faq">常见问答：关于新农扶导航网与涉农申报</h2>
+        <p>点击问题展开查看回答，内容围绕使用方式与申报常识整理。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">新农扶导航网收录的信息如何分类？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>页面按补贴申领、农技服务、产销对接、乡村创业与农业金融五个主题组织，同时标注适用主体。使用者可以通过标签筛选或关键词搜索，快速缩小范围，再按自身身份核对材料要求。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">同一个项目能不能同时申报多项补贴？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>通常需要避免同一建设内容重复获取财政资金。经营范围、建设内容存在交叉的项目，申报前应主动说明已获支持情况。具体规则以各地主管部门公布的口径为准，本页提示可作为自查参考。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">错过申报窗口还有补救办法吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>多数事项按年度受理，逾期难以补报，但部分项目存在补充申报或储备入库的机会。建议关注申报日历中的时间节点，提前完成材料归集，把不确定因素控制在准备阶段。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">小规模种植户需要准备哪些基础材料？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>一般包括身份证明、土地承包或流转证明、耕地面积核定材料与银行账户信息。若涉及农机购置，还需保留发票、机具铭牌照片与使用记录，方便后续核验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断一条政策信息是否适用于自己？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>重点看三处：适用主体类型、规模与年限门槛、申报时间窗口。把这三项与自身情况逐条对照，若有不确定之处，建议向本地主管部门或村级单位咨询确认。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="h-cta">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="h-cta">把今年的申报计划，从一张清单开始</h2>
+          <p>先确定主体身份，再锁定两到三项与经营方向最相关的支持内容，按月推进材料准备。新农扶导航网会持续整理公开信息，帮助你把注意力放在生产与经营本身。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#nav-cards">浏览全部导航条目</a>
+          <button class="btn btn-ghost" type="button" id="shareBtn">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>新农扶导航网</h3>
+        <p style="margin:0;">聚焦涉农政策、补贴申报与乡村产业资讯的导航平台，把分散信息整理成可查阅、可核对的条目。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#nav-cards">导航大厅</a></li>
+          <li><a href="#calendar">申报日历</a></li>
+          <li><a href="#guide">申报指南</a></li>
+          <li><a href="#scene">适用场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门主题</h3>
+        <ul>
+          <li><a href="#nav-cards">农业补贴查询</a></li>
+          <li><a href="#nav-cards">农机购置补贴</a></li>
+          <li><a href="#picks">农产品产销</a></li>
+          <li><a href="#faq">涉农申报问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li>页面信息为公开资料整理，具体以主管部门口径为准</li>
+          <li>申报前建议进行本地化核对</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 新农扶导航网 · 涉农政策与乡村产业信息服务</span>
+      <span>内容更新：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "新农扶导航网",
+  "alternateName": "涉农政策补贴导航平台",
+  "url": "https://www.xinnongfu.example/",
+  "description": "新农扶导航网汇集涉农政策、补贴申报、农业技术与农产品产销资讯，服务农户、合作社与新型农业经营主体。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.xinnongfu.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "新农扶导航网",
+  "url": "https://www.xinnongfu.example/",
+  "description": "涉农政策与乡村产业信息导航服务提供方。",
+  "foundingDate": "2021"
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.querySelector('.nav-toggle');
+  var nav=document.getElementById('mainNav');
+  if(toggle&&nav){
+    toggle.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded',open?'true':'false');
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        if(window.innerWidth<=900){
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded','false');
+        }
+      });
+    });
+  }
+
+  /* 导航高亮 */
+  var sections=document.querySelectorAll('main section[id], #nav-cards');
+  var navLinks=document.querySelectorAll('.nav-list a');
+  function setActive(){
+    var pos=window.scrollY+120, current='';
+    document.querySelectorAll('section[id]').forEach(function(s){
+      if(s.offsetTop<=pos) current=s.id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href')==='#'+current);
+    });
+  }
+  window.addEventListener('scroll',setActive,{passive:true});
+  setActive();
+
+  /* 标签筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.ncard'));
+  var grid=document.getElementById('cardGrid');
+  var searchInput=document.getElementById('searchInput');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=(searchInput&&searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var cat=c.getAttribute('data-cat')||'';
+      var text=(c.textContent||'').toLowerCase();
+      var okCat=(currentFilter==='all')||cat===currentFilter;
+      var okQ=(!q)||text.indexOf(q)>-1;
+      var show=okCat&&okQ;
+      c.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    var old=grid.querySelector('.no-result');
+    if(old) old.remove();
+    if(visible===0){
+      var d=document.createElement('div');
+      d.className='no-result';
+      d.textContent='没有匹配的条目，试试更换关键词或切换标签。';
+      grid.appendChild(d);
+    }
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      currentFilter=ch.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  if(searchInput){
+    searchInput.addEventListener('input',applyFilter);
+    searchInput.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();applyFilter();}
+    });
+  }
+  var searchBtn=document.getElementById('searchBtn');
+  if(searchBtn){searchBtn.addEventListener('click',applyFilter);}
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-base'),10)||0;
+      var liked=btn.classList.toggle('liked');
+      var n=liked?base+1:base;
+      btn.textContent='赞 '+n;
+      if(liked) showToast('已点赞，感谢支持');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var faved=btn.classList.toggle('faved');
+      btn.textContent=faved?'已收藏':'收藏';
+      showToast(faved?'已加入收藏':'已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 复制链接 */
+  var shareBtn=document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click',function(){
+      var url=window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('页面链接已复制');
+        },function(){
+          fallbackCopy(url);
+        });
+      }else{
+        fallbackCopy(url);
+      }
+    });
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');showToast('页面链接已复制');}
+    catch(e){showToast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  /* Toast */
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},1900);
+  }
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(toTop) toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  if(toTop){
+    toTop.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+})();
+</script>
+</body>
+  </html>
